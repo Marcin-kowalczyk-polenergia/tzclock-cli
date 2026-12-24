@@ -6,7 +6,7 @@ and date difference. No network requests during use.
 
 ## Install
 
-Requires Python 3.9 or newer. Once published to PyPI:
+Install on Python 3.11 or newer with pip.
 
 ```sh
 python -m pip install tzclock-cli
@@ -17,12 +17,6 @@ Use `python3` on macOS/Linux or `py` on Windows if that is your Python launcher.
 For an isolated command-line installation, `pipx install tzclock-cli` also works
 if you already use pipx. In a conda environment, activate it and use the same pip
 command; a separate conda package is not required.
-
-Before publication, install a supplied wheel:
-
-```sh
-python -m pip install ./dist/tzclock_cli-0.1.0-py3-none-any.whl
-```
 
 Pip creates the `tzclock` launcher, including an executable launcher on Windows.
 If your Python scripts directory is not on PATH, use `python -m tzclock` instead.
@@ -69,6 +63,8 @@ build's standard curses module. The small `tzdata` package is installed on all
 platforms as a fallback when no system timezone database is available. Python's
 zoneinfo normally uses system timezone data first. DST rules come from that
 database; keep your system and dependencies updated.
+
+The current Windows x64 wheel for `windows-curses` supports CPython through 3.14.
 
 Interactive Windows support depends on a windows-curses wheel being available
 for your Python version and architecture. Conventional CPython installations

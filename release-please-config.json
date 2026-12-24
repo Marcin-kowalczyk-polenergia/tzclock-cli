@@ -1,0 +1,15 @@
+{
+  "packages": {
+    ".": {
+      "release-type": "python",
+      "include-component-in-tag": false,
+      "extra-files": [
+        {
+          "type": "generic",
+          "path": "src/tzclock/__init__.py"
+        }
+      ]
+    }
+  },
+  "bootstrap-sha": "f05c7099a5584cc749b1662749f8e74e4262f51d463f0299530b243b6a66f4da"
+}

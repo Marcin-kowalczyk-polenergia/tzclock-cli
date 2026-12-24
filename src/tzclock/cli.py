@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Live system-clock timezone converter. Python 3.9+; macOS/Linux terminal.
+"""Live system-clock timezone converter. Python 3.11+ on Linux, macOS and Windows.
 
 Run: tzclock
      tzclock --zone Asia/Seoul --once

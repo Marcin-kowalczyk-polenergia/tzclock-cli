@@ -7,12 +7,17 @@ name = "tzclock-cli"
 dynamic = ["version"]
 description = "A small live timezone clock with a searchable terminal menu"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
 keywords = ["timezone", "clock", "terminal", "curses", "cli"]
 classifiers = [
   "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Environment :: Console :: Curses",
   "Operating System :: Microsoft :: Windows",
   "Operating System :: MacOS",
@@ -22,6 +27,10 @@ dependencies = [
   "tzdata",
   "windows-curses>=2.4; sys_platform == 'win32'",
 ]
+
+[project.urls]
+Source = "https://github.com/Marcin-kowalczyk-polenergia/tzclock-cli"
+Issues = "https://github.com/Marcin-kowalczyk-polenergia/tzclock-cli/issues"
 
 [project.scripts]
 tzclock = "tzclock.cli:main"
