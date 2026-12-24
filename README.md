@@ -64,8 +64,6 @@ platforms as a fallback when no system timezone database is available. Python's
 zoneinfo normally uses system timezone data first. DST rules come from that
 database; keep your system and dependencies updated.
 
-The current Windows x64 wheel for `windows-curses` supports CPython through 3.14.
-
 Interactive Windows support depends on a windows-curses wheel being available
 for your Python version and architecture. Conventional CPython installations
 are the intended target; not every Python implementation or platform is promised.
@@ -85,3 +83,8 @@ python -m unittest discover -s tests -v
 ```
 
 See PUBLISH.md for the short release procedure. MIT licensed.
+
+CI checks PyPI on the Windows x64 CPython 3.15 runner on every pull request,
+push to main and release test. A weekly run checks the same combination between
+changes. When a compatible wheel is available, CI installs the clock, imports
+`curses` and runs the same tests as on the other Windows versions.
