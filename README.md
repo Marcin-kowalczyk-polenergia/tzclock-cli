@@ -1,79 +1,88 @@
-# tzclock
+# tzclock-cli
 
-A small live timezone converter for the terminal. Reads your system clock and
-shows local time alongside a selected timezone, including the date, UTC offset,
-and date difference. No network requests during use.
+Compare your system’s local time with any IANA timezone available to Python.
+The `tzclock` command shows both clocks in the terminal, including the selected
+zone’s UTC offset and whether its date is ahead of or behind yours. It works
+offline using your system clock and installed timezone data.
 
-## Install
-
-Install on Python 3.11 or newer with pip.
+## Installation
 
 ```sh
 python -m pip install tzclock-cli
 tzclock
 ```
 
-Use `python3` on macOS/Linux or `py` on Windows if that is your Python launcher.
-For an isolated command-line installation, `pipx install tzclock-cli` also works
-if you already use pipx. In a conda environment, activate it and use the same pip
-command; a separate conda package is not required.
+In a terminal, `tzclock` opens the live menu with `Europe/Warsaw` selected for
+the second clock. Press `/`, type a city or timezone name, and press Enter to
+use the highlighted match.
 
-Pip creates the `tzclock` launcher, including an executable launcher on Windows.
-If your Python scripts directory is not on PATH, use `python -m tzclock` instead.
-No copying into system directories or manually setting executable permissions.
+The package is named `tzclock-cli`. Run `tzclock --version` to check the installed version.
+If the launcher is outside your `PATH`, run `python -m tzclock` with the same
+arguments. With pipx, use `pipx install tzclock-cli`. Inside a conda
+environment, activate it and use the pip command above.
 
-## Use
+This version requires Python 3.11 or newer. Version 0.1.0 also supports
+Python 3.9 and 3.10. On Windows, choose a Python version and architecture for
+which a compatible `windows-curses` wheel is available.
+
+## Check the time once
+
+`tzclock --once` prints a single reading. To choose another timezone, pass its
+IANA name with `--zone`. For example, to check the time in Seoul, run
 
 ```sh
-tzclock
-tzclock --zone Asia/Seoul
 tzclock --zone Asia/Seoul --once
-tzclock --version
-python -m tzclock --zone Europe/Warsaw --once
 ```
+
+On a machine set to Warsaw at 17:30 on Thursday, January 15, 2026, the output
+shows that Seoul is already on Friday.
+
+```text
+System local: 2026-01-15  17:30:00 CET
+Selected:     Asia/Seoul
+              Friday, 2026-01-16
+              01:30:00  KST  UTC+09:00
+              +1 day(s) from local
+```
+
+The module launcher accepts the same options, for example
+`python -m tzclock --zone UTC --once`. When either standard input or output is
+redirected, `tzclock` automatically prints one reading and exits.
+
+## Use the live clock
+
+To open the menu with a particular zone selected, pass `--zone` at startup.
+For example, `tzclock --zone America/New_York` starts the second clock in New
+York. You can change zones while the clock is running. The menu needs at
+least 48 columns and 16 rows.
 
 | Key | Action |
 | --- | --- |
-| Up / Down | Choose a timezone |
-| Enter | Apply the highlighted timezone |
-| / | Search all installed IANA timezones |
-| Page Up / Page Down | Scroll a page |
-| Backspace | Edit search |
-| Esc | Leave search and return to favorites |
-| Q | Quit outside search |
+| ↑ / ↓ or Page Up / Page Down | Move through the list |
+| Enter | Show the highlighted zone |
+| / | Search all installed timezones by name |
+| Backspace | Edit the search |
+| Esc | Return to favorites |
+| Q | Quit from favorites |
 
-During search, Q is a normal letter; press Esc then Q to quit. Ctrl+C also exits.
-Quick choices include Warsaw, Seoul, Taipei, Hong Kong, Tokyo and UTC.
-The menu needs at least 48 columns by 16 rows. Resize the terminal if prompted.
-Redirected output automatically uses the one-shot text mode.
+While searching, `q` is a search character. Press Esc then Q to quit, or use
+Ctrl+C. Favorites include Warsaw, Seoul, Taipei, Hong Kong, Tokyo and UTC.
 
-## Platform handling
+## Platform notes
 
-Dependencies are declared in `pyproject.toml`, not installed by application code:
-
-```toml
-dependencies = [
-  "tzdata",
-  "windows-curses>=2.4; sys_platform == 'win32'",
-]
-```
-
-Pip installs `windows-curses` only on Windows. macOS and Linux use their Python
-build's standard curses module. The small `tzdata` package is installed on all
-platforms as a fallback when no system timezone database is available. Python's
-zoneinfo normally uses system timezone data first. DST rules come from that
-database; keep your system and dependencies updated.
-
-Interactive Windows support depends on a windows-curses wheel being available
-for your Python version and architecture. Conventional CPython installations
-are the intended target; not every Python implementation or platform is promised.
-On minimal Unix Python builds without curses, use `--once` or a Python build
-with curses support. No administrator privileges are needed inside a virtual
-environment.
-
-If you previously copied a standalone `tzclock` into `/usr/local/bin`, that old
-file may take precedence. Check `command -v tzclock` (Windows: `where tzclock`).
-Use `python -m tzclock --version` to verify the installed package directly.
+- **Linux and macOS.** The menu uses the Python installation's `curses`
+  module. On a minimal build without it, `--once` still works.
+- **Windows.** Pip installs `windows-curses` as a Windows dependency, even
+  if you plan to use only `--once`. CI checks for a compatible Windows x64
+  CPython 3.15 wheel on pull requests, pushes to `main`, release tests and a
+  weekly schedule. When PyPI has the wheel, the job imports `curses` and
+  runs the clock tests.
+- **Daylight saving time.** Python's `zoneinfo` uses the system timezone
+  database when available and falls back to the installed `tzdata` package.
+- **Upgrading a standalone copy.** An old `/usr/local/bin/tzclock` can still
+  win the launcher lookup. Use `command -v tzclock` on macOS/Linux or
+  `where.exe tzclock` on Windows, then check the installed package with
+  `python -m tzclock --version`.
 
 ## Development
 
@@ -82,9 +91,9 @@ python -m pip install -e .
 python -m unittest discover -s tests -v
 ```
 
-See PUBLISH.md for the short release procedure. MIT licensed.
-
-CI checks PyPI on the Windows x64 CPython 3.15 runner on every pull request,
-push to main and release test. A weekly run checks the same combination between
-changes. When a compatible wheel is available, CI installs the clock, imports
-`curses` and runs the same tests as on the other Windows versions.
+[PyPI](https://pypi.org/project/tzclock-cli/) ·
+[Source](https://github.com/Marcin-kowalczyk-polenergia/tzclock-cli) ·
+[Issues](https://github.com/Marcin-kowalczyk-polenergia/tzclock-cli/issues) ·
+[Changelog](https://github.com/Marcin-kowalczyk-polenergia/tzclock-cli/blob/main/CHANGELOG.md) ·
+[Release procedure](https://github.com/Marcin-kowalczyk-polenergia/tzclock-cli/blob/main/PUBLISH.md) ·
+[MIT license](https://github.com/Marcin-kowalczyk-polenergia/tzclock-cli/blob/main/LICENSE)

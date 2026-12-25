@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tzclock-cli"
 dynamic = ["version"]
-description = "A small live timezone clock with a searchable terminal menu"
+description = "Compare local time with another timezone in a live terminal clock or a one-shot report."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
@@ -31,6 +31,7 @@ dependencies = [
 [project.urls]
 Source = "https://github.com/Marcin-kowalczyk-polenergia/tzclock-cli"
 Issues = "https://github.com/Marcin-kowalczyk-polenergia/tzclock-cli/issues"
+Changelog = "https://github.com/Marcin-kowalczyk-polenergia/tzclock-cli/blob/main/CHANGELOG.md"
 
 [project.scripts]
 tzclock = "tzclock.cli:main"
