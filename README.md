@@ -1,18 +1,22 @@
 # tzclock-cli
 
-See your local time and the time in another city side by side in the terminal.
-The `tzclock` command shows the selected city's date, UTC offset and whether
-it is already tomorrow there. It reads your system clock and timezone data
-and works offline.
+Compare your system’s local time with any IANA timezone available to Python.
+The `tzclock` command shows both clocks in the terminal, including the selected
+zone’s UTC offset and whether its date is ahead of or behind yours. It works
+offline using your system clock and installed timezone data.
 
 ## Installation
 
 ```sh
 python -m pip install tzclock-cli
-tzclock --zone Asia/Seoul --once
+tzclock
 ```
 
-The package is named `tzclock-cli`. The installed command is `tzclock`.
+In a terminal, `tzclock` opens the live menu with `Europe/Warsaw` selected for
+the second clock. Press `/`, type a city or timezone name, and press Enter to
+use the highlighted match.
+
+The package is named `tzclock-cli`. Run `tzclock --version` to check the installed version.
 If the launcher is outside your `PATH`, run `python -m tzclock` with the same
 arguments. With pipx, use `pipx install tzclock-cli`. Inside a conda
 environment, activate it and use the pip command above.
@@ -23,12 +27,15 @@ which a compatible `windows-curses` wheel is available.
 
 ## Check the time once
 
+`tzclock --once` prints a single reading. To choose another timezone, pass its
+IANA name with `--zone`. For example, to check the time in Seoul, run
+
 ```sh
 tzclock --zone Asia/Seoul --once
 ```
 
-For example, on a machine set to Warsaw at 17:30 on Thursday, January 15, 2026,
-Seoul is already on Friday.
+On a machine set to Warsaw at 17:30 on Thursday, January 15, 2026, the output
+shows that Seoul is already on Friday.
 
 ```text
 System local: 2026-01-15  17:30:00 CET
@@ -38,15 +45,16 @@ Selected:     Asia/Seoul
               +1 day(s) from local
 ```
 
-Use an IANA timezone name such as `Europe/Warsaw`, `Asia/Taipei` or
-`America/New_York`. When either standard input or output is redirected,
-`tzclock` automatically prints one reading and exits.
+The module launcher accepts the same options, for example
+`python -m tzclock --zone UTC --once`. When either standard input or output is
+redirected, `tzclock` automatically prints one reading and exits.
 
 ## Use the live clock
 
-Run `tzclock` in a terminal to start with Warsaw selected, or
-`tzclock --zone Asia/Seoul` to open a different zone. The local clock
-always follows the machine. The menu needs at least 48 columns and 16 rows.
+To open the menu with a particular zone selected, pass `--zone` at startup.
+For example, `tzclock --zone America/New_York` starts the second clock in New
+York. You can change zones while the clock is running. The menu needs at
+least 48 columns and 16 rows.
 
 | Key | Action |
 | --- | --- |
