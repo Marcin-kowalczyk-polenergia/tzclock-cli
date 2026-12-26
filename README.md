@@ -21,9 +21,8 @@ If the launcher is outside your `PATH`, run `python -m tzclock` with the same
 arguments. With pipx, use `pipx install tzclock-cli`. Inside a conda
 environment, activate it and use the pip command above.
 
-This version requires Python 3.11 or newer. Version 0.1.0 also supports
-Python 3.9 and 3.10. On Windows, choose a Python version and architecture for
-which a compatible `windows-curses` wheel is available.
+This package requires Python 3.11 or later. On Windows, choose a Python version
+and architecture for which a compatible `windows-curses` wheel is available.
 
 ## Check the time once
 
