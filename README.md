@@ -78,7 +78,9 @@ Ctrl+C. Favorites include Warsaw, Seoul, Taipei, Hong Kong, Tokyo and UTC.
   weekly schedule. When PyPI has the wheel, the job imports `curses` and
   runs the clock tests.
 - **Daylight saving time.** Python's `zoneinfo` uses the system timezone
-  database when available and falls back to the installed `tzdata` package.
+  database when available and falls back to the installed Python `tzdata`
+  package. Its conda-forge package name is `python-tzdata`. The installed
+  clock is tested with the system timezone search path empty.
 - **Upgrading a standalone copy.** An old `/usr/local/bin/tzclock` can still
   win the launcher lookup. Use `command -v tzclock` on macOS/Linux or
   `where.exe tzclock` on Windows, then check the installed package with
