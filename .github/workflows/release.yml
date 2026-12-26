@@ -25,7 +25,7 @@ jobs:
       !startsWith(github.event.head_commit.message, 'chore(main): release ')
     outputs:
       source_sha: ${{ steps.source.outputs.sha }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
@@ -97,7 +97,7 @@ jobs:
     # A skipped build is intentional only on the duplicate main push.
     # PRs must still report a failed gate if a required job fails or skips.
     if: always() && (github.event_name != 'push' || needs.build.result != 'skipped')
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - name: Require the build and every matrix test to pass
         env:
@@ -110,7 +110,7 @@ jobs:
   publish:
     needs: [build, test]
     if: github.event_name == 'workflow_dispatch' && inputs.release_tag != '' && github.ref == 'refs/heads/main' && github.repository == 'Marcin-kowalczyk-polenergia/tzclock-cli' && github.repository_id == '1510097378'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     environment: pypi
     permissions:
       id-token: write

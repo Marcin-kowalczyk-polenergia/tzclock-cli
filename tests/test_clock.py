@@ -1,3 +1,4 @@
+import os
 import subprocess
 import sys
 import unittest
@@ -31,8 +32,9 @@ class ClockTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             clock_lines(ZoneInfo("UTC"), datetime(2026, 1, 1))
 
-    def test_module_entrypoint(self):
+    def test_module_entrypoint_with_packaged_tzdata(self):
         result = subprocess.run([sys.executable, "-m", "tzclock", "--zone", "Asia/Seoul", "--once"],
+                                env={**os.environ, "PYTHONTZPATH": ""},
                                 text=True, capture_output=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("Asia/Seoul", result.stdout)

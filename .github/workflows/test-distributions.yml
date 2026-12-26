@@ -9,9 +9,8 @@ on:
         description: Platforms, Python versions and distribution formats to test.
         type: string
         default: >-
-          {"os":["ubuntu-24.04","ubuntu-24.04-arm","windows-2025","macos-15","macos-15-intel"],
-           "python":["3.11","3.12","3.13","3.14","3.15"],"format":["whl"],
-           "include":[{"os":"ubuntu-24.04","python":"3.12","format":"tar.gz"}]}
+          {"os":["ubuntu-latest","ubuntu-26.04-arm","windows-latest","macos-latest","macos-26-intel"],
+           "python":["3.11","3.12","3.13","3.14","3.15"],"format":["whl"]}
 permissions:
   contents: read
 

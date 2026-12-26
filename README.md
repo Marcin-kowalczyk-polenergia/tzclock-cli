@@ -21,9 +21,8 @@ If the launcher is outside your `PATH`, run `python -m tzclock` with the same
 arguments. With pipx, use `pipx install tzclock-cli`. Inside a conda
 environment, activate it and use the pip command above.
 
-This version requires Python 3.11 or newer. Version 0.1.0 also supports
-Python 3.9 and 3.10. On Windows, choose a Python version and architecture for
-which a compatible `windows-curses` wheel is available.
+This package requires Python 3.11 or later. On Windows, choose a Python version
+and architecture for which a compatible `windows-curses` wheel is available.
 
 ## Check the time once
 
@@ -78,7 +77,9 @@ Ctrl+C. Favorites include Warsaw, Seoul, Taipei, Hong Kong, Tokyo and UTC.
   weekly schedule. When PyPI has the wheel, the job imports `curses` and
   runs the clock tests.
 - **Daylight saving time.** Python's `zoneinfo` uses the system timezone
-  database when available and falls back to the installed `tzdata` package.
+  database when available and falls back to the installed Python `tzdata`
+  package. Its conda-forge package name is `python-tzdata`. The installed
+  clock is tested with the system timezone search path empty.
 - **Upgrading a standalone copy.** An old `/usr/local/bin/tzclock` can still
   win the launcher lookup. Use `command -v tzclock` on macOS/Linux or
   `where.exe tzclock` on Windows, then check the installed package with
